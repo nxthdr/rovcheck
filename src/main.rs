@@ -59,7 +59,7 @@ async fn get_url(client: &Client, url: Url) -> Result<IsBgpSafeYet, Box<dyn std:
 }
 
 async fn check_success(client: &Client, url: Url) -> bool {
-    match get_url(&client, url).await {
+    match get_url(client, url).await {
         Ok(response) => {
             debug!("Response: {:?}", response);
             true
@@ -79,7 +79,7 @@ async fn main() -> Result<()> {
 
     let alphabet = cli.alphabet.chars().collect::<Vec<char>>();
     let mut id = String::new();
-    if alphabet.len() != 0 {
+    if !alphabet.is_empty() {
         id = nanoid!(10, &alphabet);
     }
 
